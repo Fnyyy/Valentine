@@ -28,6 +28,45 @@
             </div>
         </section>
 
+        <!-- Section 2: Story/Poem Part 1 -->
+        <section id="page2" class="page hidden">
+            <div class="glass-card">
+                <p class="poem-text">"Some people search their whole lives to find what I found in you."</p>
+                <button class="next-btn" onclick="nextPage('2b')">Continue ✨</button>
+            </div>
+        </section>
+
+        <!-- Section 2b: Transition/Anticipation -->
+        <section id="page2b" class="page hidden">
+            <div class="glass-card">
+                <p class="subtitle">Before you open this...</p>
+                <p class="poem-text" style="font-size: 1.4rem; border: none; text-align: center;">
+                    "Meeting you was the most beautiful accident of my life."
+                </p>
+                <button class="next-btn" onclick="nextPage(3)">Proceed</button>
+            </div>
+        </section>
+
+        <!-- Section 3: The Envelope -->
+        <section id="page3" class="page hidden">
+            <div class="envelope-wrapper" onclick="openEnvelope()">
+                <div id="envelope" class="envelope">
+                    <div class="front flap"></div>
+                    <div class="front pocket"></div>
+                    <div class="letter" onclick="readLetter(event)">
+                        <div class="text">
+                            <p>To: Olip</p>
+                            <p>Read Me</p>
+                        </div>
+                    </div>
+                    <div class="wax-seal">
+                        <!-- Add a simple unicode or style for the seal -->
+                    </div>
+                </div>
+            </div>
+            <p class="instruction">Tap the envelope to open, then the letter to read</p>
+        </section>
+
     </div>
     <script src="script.js"></script>
 </body>
