@@ -499,3 +499,50 @@ button {
     }
 }
 
+/* Decorations */
+.decor-corner {
+    position: absolute;
+    font-size: 3rem;
+    color: #d4af37;
+}
+
+.top-left {
+    top: -20px;
+    left: -20px;
+    transform: rotate(-45deg);
+}
+
+.top-right {
+    top: -20px;
+    right: -20px;
+    transform: rotate(45deg);
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background-color: #d4af37;
+    animation: fall linear forwards;
+}
+
+@media (max-width: 600px) {
+    .glass-card {
+        padding: 2rem;
+        width: 85%;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .envelope-wrapper {
+        transform: scale(0.7);
+    }
+
+    .main-question {
+        font-size: 2.5rem;
+    }
+}
+
