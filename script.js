@@ -14,6 +14,20 @@ function nextPage(pageNumber) {
         }, 500);
     }
 }
+
+function openEnvelope() {
+    const envelope = document.getElementById('envelope');
+    envelope.classList.add('open');
+
+    // No auto-navigation. User must click the letter.
+    // Show a hint or just wait interactively.
+}
+
+function readLetter(event) {
+    event.stopPropagation(); // Prevent bubbling if needed
+    nextPage(4);
+}
+
 // Gold Dust Effect
 function createGoldDust() {
     const dust = document.createElement('div');

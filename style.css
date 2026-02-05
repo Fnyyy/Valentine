@@ -298,3 +298,204 @@ button {
 }
 
 /* ENVELOPE ANIMATION */
+.envelope-wrapper {
+    height: 380px;
+    width: 480px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transform: scale(0.9);
+    transition: transform 0.4s ease;
+}
+
+.envelope-wrapper:hover {
+    transform: scale(0.95);
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #d2b48c;
+    /* Kraft Paper Beige */
+    transition: transform 0.5s;
+    /* Gold Trim */
+    border: 1px solid rgba(212, 175, 55, 0.5);
+}
+
+.envelope:hover {
+    transform: scale(1.05);
+}
+
+.front {
+    position: absolute;
+    width: 0;
+    height: 0;
+    z-index: 3;
+}
+
+.flap {
+    border-top: 98px solid #c0a07c;
+    /* Darker Beige */
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-bottom: 82px solid transparent;
+    transform-origin: top;
+    transition: transform 0.6s 0.5s;
+    /* Gold Edge on Flap */
+    filter: drop-shadow(0 -1px 3px rgba(212, 175, 55, 0.5));
+}
+
+.pocket {
+    border-left: 150px solid #e0c0a0;
+    border-right: 150px solid #e0c0a0;
+    border-bottom: 100px solid #d2b48c;
+    border-top: 100px solid transparent;
+    bottom: 0;
+    /* Gold Edge on Pocket */
+    filter: drop-shadow(0 -1px 3px rgba(212, 175, 55, 0.3));
+}
+
+.letter {
+    position: absolute;
+    background: #fff;
+    width: 90%;
+    height: 90%;
+    top: 5%;
+    left: 5%;
+    border-radius: 5px;
+    z-index: 2;
+    transition: transform 1s 1s, z-index 0.5s 1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    /* Clickable */
+}
+
+/* Pulse animation for the letter to hint interaction */
+.open .letter {
+    animation: letterPulse 2s infinite 2s;
+    /* Start pulsing after sliding out */
+}
+
+@keyframes letterPulse {
+    0% {
+        transform: translateY(-120px) scale(1);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    }
+
+    50% {
+        transform: translateY(-120px) scale(1.02);
+        box-shadow: 0 5px 25px rgba(212, 175, 55, 0.6);
+    }
+
+    100% {
+        transform: translateY(-120px) scale(1);
+        box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+    }
+}
+
+.text {
+    font-family: 'Pinyon Script', cursive;
+    color: #4a0404;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.wax-seal {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle at 30% 30%, #a02020, #600000);
+    /* 3D effect */
+    border-radius: 50%;
+    border: 2px solid #800000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(255, 255, 255, 0.3);
+    z-index: 4;
+    transition: opacity 0.5s 0.5s;
+}
+
+/* Gold Dust Particles */
+.gold-dust {
+    position: absolute;
+    background: radial-gradient(circle, #fff, #d4af37);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    animation: dustFloat linear infinite;
+}
+
+@keyframes dustFloat {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.wax-seal::after {
+    content: "❤️";
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 1.2rem;
+    color: #d4af37;
+}
+
+/* Open Animation Sequence */
+.open .flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.open .wax-seal {
+    transform: scale(0.5);
+    opacity: 0;
+}
+
+.open .letter {
+    transform: translateY(-120px);
+    z-index: 4;
+}
+
+.instruction {
+    position: absolute;
+    bottom: 20%;
+    font-family: 'Playfair Display', serif;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: fadePulse 2s infinite;
+}
+
+@keyframes fadePulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
