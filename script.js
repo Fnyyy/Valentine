@@ -14,3 +14,27 @@ function nextPage(pageNumber) {
         }, 500);
     }
 }
+// Gold Dust Effect
+function createGoldDust() {
+    const dust = document.createElement('div');
+    dust.classList.add('gold-dust');
+
+    const x = Math.random() * 100;
+    const y = Math.random() * 100;
+    const size = Math.random() * 4 + 1; // 1px to 5px
+    const duration = Math.random() * 10 + 10; // 10s to 20s
+
+    dust.style.left = `${x}vw`;
+    dust.style.top = `${y}vh`;
+    dust.style.width = `${size}px`;
+    dust.style.height = `${size}px`;
+    dust.style.animationDuration = `${duration}s`;
+
+    document.querySelector('.background-effects').appendChild(dust);
+
+    setTimeout(() => {
+        dust.remove();
+    }, duration * 1000);
+}
+
+setInterval(createGoldDust, 200); // Generate dust continuously
