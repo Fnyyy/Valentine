@@ -645,3 +645,83 @@ button {
     }
 }
 
+/* Page 6: 143 Reasons Styles */
+.bigger-card {
+    width: 800px;
+    max-width: 95%;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    padding: 3rem;
+}
+
+/* Fix for Contrast on Dark Background */
+.bigger-card .ending-title {
+    background: linear-gradient(to bottom, var(--gold-light), var(--gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+    text-shadow: none;
+    filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.5));
+}
+
+
+.reasons-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    text-align: left;
+    margin: 2rem 0;
+    padding-right: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--gold) rgba(255, 255, 255, 0.1);
+}
+
+.reasons-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.reasons-container::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+}
+
+.reasons-container::-webkit-scrollbar-thumb {
+    background-color: var(--gold);
+    border-radius: 4px;
+}
+
+.reason-item {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    animation: slideInRight 0.5s ease forwards;
+    display: flex;
+    align-items: flex-start;
+}
+
+.reason-num {
+    font-family: 'Pinyon Script', cursive;
+    color: var(--gold);
+    font-size: 1.4rem;
+    margin-right: 15px;
+    min-width: 40px;
+    text-align: right;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
