@@ -546,3 +546,102 @@ button {
     }
 }
 
+/* Page 5: Ending Letter Styles */
+.letter-card {
+    max-width: 600px;
+    width: 90%;
+    padding: 4rem 3rem;
+    background: #fdfbf7;
+    /* Cream paper background to match reference */
+    background-image: url("https://www.transparenttextures.com/patterns/cream-paper.png");
+    border: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: slowFadeIn 2s ease-out forwards;
+    transform: rotate(-1deg);
+    /* Slight tilt for realism */
+}
+
+.ending-title {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3.5rem;
+    color: #4a0404;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid rgba(74, 4, 4, 0.2);
+    padding-bottom: 1rem;
+}
+
+.scroll-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+    padding-right: 15px;
+    scrollbar-width: thin;
+    scrollbar-color: #d4af37 transparent;
+    max-height: 60vh;
+}
+
+.scroll-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.scroll-content::-webkit-scrollbar-thumb {
+    background-color: #d4af37;
+    border-radius: 10px;
+}
+
+.letter-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    line-height: 1.8;
+    color: #000000;
+    /* Black ink color */
+    text-align: justify;
+    text-shadow: none;
+    font-weight: 500;
+}
+
+.signature {
+    font-family: 'Pinyon Script', cursive;
+    font-size: 3rem;
+    color: #4a0404;
+    display: block;
+    margin-top: 1rem;
+    text-align: right;
+    transform: rotate(-5deg);
+}
+
+@keyframes slowFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .glass-card {
+        padding: 2rem;
+        width: 85%;
+    }
+
+    h1 {
+        font-size: 3rem;
+    }
+
+    .envelope-wrapper {
+        transform: scale(0.7);
+    }
+
+    .main-question {
+        font-size: 2.5rem;
+    }
+
+    .letter-card {
+        padding: 2rem;
+    }
+}
+
