@@ -67,6 +67,46 @@
             <p class="instruction">Tap the envelope to open, then the letter to read</p>
         </section>
 
+        <!-- Section 4: The Question -->
+        <section id="page4" class="page hidden">
+            <div class="glass-card bigger-card pop-in">
+                <h2 class="question-text">My Dearest Olip,</h2>
+                <h1 class="main-question">Will you be my Valentine?</h1>
+                <div class="buttons">
+                    <button id="yesBtn" onclick="acceptProposal()">Yes</button>
+                    <button id="noBtn" onmouseover="dodgeButton()" onclick="dodgeButton()">No</button>
+                </div>
+                <!-- Hidden audio element for optional music -->
+                <!-- <audio id="bgMusic" src="music.mp3"></audio> -->
+            </div>
+        </section>
+
+        <!-- Section 5: The Letter (Success) -->
+        <section id="page5" class="page hidden">
+            <div class="glass-card letter-card">
+                <h1 class="ending-title">My Dearest Olip,</h1>
+                <div class="scroll-content">
+                    <p class="letter-text">
+                        From the moment I met you, my world has been brighter.
+                        You are the poem I never knew how to write and the melody I’ve always wanted to hear.
+                        <br><br>
+                        Every smile you share is a gift, and every moment with you is a treasure I hold close to my
+                        heart.
+                        I promise to cherish you, to laugh with you, and to walk beside you through every chapter of our
+                        story.
+                        <br><br>
+                        Thank you for saying yes. Thank you for being you.
+                        <br><br>
+                        Forever yours,<br>
+                        <span class="signature">Fny</span>
+                    </p>
+                </div>
+                <div class="heart-explosion"></div>
+                <button class="next-btn" onclick="nextPage(6)" style="margin-top: 2rem;">143 Reasons Why I Love
+                    You</button>
+            </div>
+        </section>
+
     </div>
     <script src="script.js"></script>
 </body>
