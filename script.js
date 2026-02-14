@@ -150,3 +150,63 @@ function createRoseRain() {
         }, i * 70); // Slower generation rate
     }
 }
+// Page 6: 143 Reasons
+function generateReasons() {
+    const reasonsList = document.getElementById('reasonsList');
+    if (!reasonsList) return;
+    reasonsList.innerHTML = ''; // Clear existing
+
+    const reasons = [
+        "The way you smile", "Your laugh is my favorite sound", "How you make me feel safe",
+        "The sparkle in your eyes", "Your kindness to others", "How you support my dreams",
+        "Your beautiful soul", "The way you say my name", "Your intelligence", "Your sense of humor",
+        "How you understand me", "Your beautiful voice", "Your unique style",
+        "Your patience", "Your passion for life", "How you inspire me", "Your gentle nature",
+        "The way you look when you're focused", "Your silly jokes", "How you make boring things fun",
+        "Your polite attitude", "Your elegance", "Your confidence", "Your vulnerability",
+        "How you always know what to say", "Your adventurous spirit", "The way you listen",
+        "Your generosity", "How you make me a better person", "Your creativity", "The way you walk",
+        "Your fashion sense", "How you handle challenges", "Your positive outlook", "Your cute photos",
+        "Your morning texts", "How much you care", "Your loyalty", "Your beautiful face",
+        "Your cute habits", "How you text me goodnight", "Your determination", "The way you express yourself",
+        "Your empathy", "How you make me laugh when I'm sad", "Your strength", "The way you light up a room",
+        "Your honesty", "How you value our relationship", "Your playfulness", "The chats we share",
+        "Your dreams for the future", "How you challenge me", "Your thoughtfulness", "The way you apologize",
+        "Your forgiveness", "How you celebrate my wins", "Your comfort when I lose", "Your independent spirit",
+        "Your taste in music", "How you appreciate the little things", "Your spontaneity", "The way you tease me",
+        "Your serious side", "How you make everyone feel welcome", "Your curiosity", "The way you explain things",
+        "Your handwriting", "How you keep your promises", "Your reliability", "The way you look in photos",
+        "Your infinite patience with me", "How you handle my moods", "Your encouragement", "Your intellect",
+        "The way you think", "How you make time for me", "Your priorities", "The way you dress",
+        "Your gorgeous hair", "How you organize things", "Your dedication", "The way you stand up for what's right",
+        "Your beautiful mind", "How you surprise me", "Your consistent attention", "The way you respect me",
+        "Your trust in me", "How you make me feel special", "Your compliments", "The way you accept my flaws",
+        "Your growth mindset", "How you solve problems", "Your calm presence", "The way you get excited",
+        "Your focus", "How you remember details", "Your storytelling", "The way you care for others",
+        "Your hard work", "How you relax", "Your favorite movies", "The way you see the world",
+        "Your unselfishness", "How you prioritize us", "Your wisdom", "The way you ask for advice",
+        "Your independence", "How we are a team", "Your gentle critiques", "The way you handle stress",
+        "Your optimism", "How you believe in me", "Your inner beauty", "The way you embrace change",
+        "Your stability", "How you make me feel understood", "Your graceful nature", "Your photogenic smile",
+        "Your romantic side", "How you keep secrets", "Your integrity", "The way you value family",
+        "Your friendship", "How you are my best friend", "Your soul", "The way you make life an adventure",
+        "Your fearlessness", "How you comfort me with words", "Your distinct laugh", "The way you notice things others don't",
+        "Your perspective on life", "How you ground me", "Your soaring spirit", "The way you care unconditionally",
+        "Your hidden talents", "How you make me proud", "Your resilience", "The way you never give up",
+        "Your radiant energy", "How you make me feel like the only one", "Your constant support", "The way you define love",
+        "Your existence makes my world complete", "Because you are YOU"
+    ];
+
+    // Ensure we have exactly 143. If less, fill with variations.
+    while (reasons.length < 143) {
+        reasons.push("Reason #" + (reasons.length + 1) + ": Just because I love you.");
+    }
+
+    reasons.slice(0, 143).forEach((reason, index) => {
+        const div = document.createElement('div');
+        div.classList.add('reason-item');
+        div.style.animationDelay = `${index * 0.05}s`;
+        div.innerHTML = `<span class="reason-num">${index + 1}.</span> ${reason}`;
+        reasonsList.appendChild(div);
+    });
+}
