@@ -52,6 +52,7 @@ function createGoldDust() {
 }
 
 setInterval(createGoldDust, 200); // Generate dust continuously
+
 let dodgeCount = 0;
 
 function dodgeButton() {
@@ -150,6 +151,7 @@ function createRoseRain() {
         }, i * 70); // Slower generation rate
     }
 }
+
 // Page 6: 143 Reasons
 function generateReasons() {
     const reasonsList = document.getElementById('reasonsList');
@@ -210,3 +212,41 @@ function generateReasons() {
         reasonsList.appendChild(div);
     });
 }
+
+// Music Control
+const bgMusic = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+const musicPlayer = document.querySelector('.music-player');
+
+function toggleMusic() {
+    if (bgMusic.paused) {
+        bgMusic.play();
+        musicBtn.innerHTML = '⏸'; // Changed to pause icon
+        if (musicPlayer) musicPlayer.classList.add('playing');
+    } else {
+        bgMusic.pause();
+        musicBtn.innerHTML = '▶'; // Changed to play icon
+        if (musicPlayer) musicPlayer.classList.remove('playing');
+    }
+}
+
+// Try to autoplay on first interaction
+document.body.addEventListener('click', function () {
+    if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+            musicBtn.innerHTML = '⏸';
+            if (musicPlayer) musicPlayer.classList.add('playing');
+        }).catch(error => {
+            console.log("Audio play failed (maybe blocked until interaction):", error);
+        });
+    }
+}, { once: true }); // Only run once
+
+// Call on load to be ready
+document.addEventListener('DOMContentLoaded', () => {
+    generateReasons();
+    // Set initial volume if needed
+    bgMusic.volume = 0.5;
+    // Set initial icon
+    if (musicBtn) musicBtn.innerHTML = '▶';
+});

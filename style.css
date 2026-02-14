@@ -767,3 +767,142 @@ button {
         max-width: 100%;
     }
 }
+
+/* Music Control Card */
+/* Music Control Card */
+.music-player {
+    position: fixed !important;
+    bottom: 20px !important;
+    right: 20px !important;
+    left: auto !important;
+    top: auto !important;
+    background: rgba(42, 2, 2, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 50px;
+    padding: 10px 15px;
+    /* Compact padding */
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    z-index: 9999;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    max-width: 320px;
+    /* Reduced width to be compact */
+    width: auto;
+}
+
+.music-player:hover {
+    background: rgba(42, 2, 2, 0.8);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+}
+
+.album-cover {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    animation: rotateAlbum 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.music-player.playing .album-cover {
+    animation-play-state: running;
+}
+
+@keyframes rotateAlbum {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.song-info {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    max-width: 180px;
+    /* Compact but allows scrolling */
+    position: relative;
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.song-title {
+    font-size: 0.8rem;
+    color: var(--gold-light);
+    white-space: nowrap;
+    text-overflow: clip;
+    /* Ensure no ellipsis */
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    display: inline-block;
+    /* Continuous auto-scroll back and forth */
+    animation: marquee 8s linear infinite alternate;
+}
+
+.artist-name {
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Updated Marquee: Scroll from 0 to -X so end is visible */
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    10% {
+        transform: translateX(0);
+        /* Pause at start */
+    }
+
+    100% {
+        transform: translateX(calc(-100% + 150px));
+        /* Scroll left to reveal end */
+    }
+}
+
+.play-btn {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    /* Reset generic button styles */
+    backdrop-filter: none;
+    box-shadow: none;
+    width: auto;
+    height: auto;
+    border: none;
+}
+
+.play-btn:hover {
+    transform: scale(1.2);
+    background: none;
+    box-shadow: none;
+    color: #fff;
+}
+
+@media (max-width: 600px) {
+    .music-player {
+        bottom: 10px;
+        right: 10px;
+        max-width: 250px;
+        padding: 8px;
+    }
+
+    .song-title {
+        font-size: 0.75rem;
+    }
+}
