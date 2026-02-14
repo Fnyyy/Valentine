@@ -135,7 +135,23 @@
             </div>
         </section>
     </div>
+
+    <!-- Background Music -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="music-player">
+        <img src="valentine.jpg" class="album-cover" alt="Album Art">
+        <div class="song-info">
+            <span class="song-title">an art gallery could never be unique as you</span>
+            <span class="artist-name">For You</span>
+        </div>
+        <button id="musicBtn" class="play-btn" onclick="toggleMusic()">▶</button>
     </div>
+
     <script src="script.js"></script>
 </body>
+
 </html>
